@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+
+  --color-navy-950: #06101f;
+  --color-navy-900: #0b1d36;
+  --color-navy-800: #122848;
+  --color-navy-700: #1a3a5c;
+  --color-navy-600: #245078;
+
+  --color-medical-600: #1e6a9a;
+  --color-medical-500: #2b85b8;
+  --color-medical-400: #4a9fc9;
+  --color-medical-300: #7bb8d9;
+
+  --color-teal-700: #0f766e;
+  --color-teal-600: #0d9488;
+  --color-teal-500: #14b8a6;
+  --color-teal-400: #2dd4bf;
+
+  --color-gold-500: #c4a35a;
+  --color-gold-400: #d4b76a;
+
+  --color-surface-50: #f7f9fc;
+  --color-surface-100: #eef2f7;
+  --color-surface-200: #dde5ef;
+
+  --color-ink-900: #0b1d36;
+  --color-ink-700: #334155;
+  --color-ink-500: #64748b;
+  --color-ink-400: #94a3b8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-white font-sans text-ink-700 antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-teal-600/20 text-navy-900;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal-600;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-hero {
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 20%, rgba(43, 133, 184, 0.28), transparent 55%),
+      radial-gradient(ellipse 50% 50% at 15% 70%, rgba(13, 148, 136, 0.18), transparent 50%),
+      radial-gradient(ellipse 40% 40% at 85% 80%, rgba(196, 163, 90, 0.08), transparent 45%),
+      linear-gradient(160deg, #06101f 0%, #0b1d36 40%, #122848 100%);
+  }
+
+  .gradient-cta {
+    background:
+      radial-gradient(ellipse 60% 80% at 20% 50%, rgba(13, 148, 136, 0.25), transparent 55%),
+      radial-gradient(ellipse 50% 70% at 80% 40%, rgba(43, 133, 184, 0.3), transparent 50%),
+      linear-gradient(135deg, #0b1d36 0%, #122848 50%, #0f766e 100%);
+  }
+
+  .glass-nav {
+    @apply border-b border-white/10 bg-navy-900/80 backdrop-blur-xl;
+  }
+
+  .section-pad {
+    @apply px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28;
+  }
+
+  .container-narrow {
+    @apply mx-auto w-full max-w-6xl;
+  }
+
+  .container-wide {
+    @apply mx-auto w-full max-w-7xl;
+  }
+}
